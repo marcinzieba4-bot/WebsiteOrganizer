@@ -18,13 +18,22 @@ The header is drawn in three places:
 3. The inline mobile-menu script (`menu.innerHTML='...'`) of the hand-built pages `strategies/`
    and `strategies/insidespx-momentum/`.
 
-## deploy_nav_tabs.py: Systematic Strategies + Fundamentals by AI Strategies
+The site stylesheet `_next/static/css/<hash>.css` is also "immutable", and the same pages load it.
 
-This script replaces the header tab "Strategies" with two tabs. Each label wraps onto two lines
-on desktop:
-- **Systematic Strategies** links to `/strategies/`. Everything that was under Strategies stays there.
-- **Fundamentals by AI Strategies** links to the new page `/fundamentals/`, which shows "Coming soon" for now.
-- **Research** stays as it was.
+## deploy_nav_tabs.py: header tabs
+
+The header tabs are **Systematic Strategies**, **Discretionary AI Strategies** and **Research**.
+On desktop the first two labels wrap onto two lines.
+- **Systematic Strategies** links to `/strategies/`. Everything from the old single "Strategies" tab is there.
+- **Discretionary AI Strategies** links to `/discretionary-ai/`, which shows "Coming soon" for now.
+  It is drawn as a fancy button: an animated gold gradient border, a twinkling sparkle and a gold
+  gradient label, with a glow and a shine sweep on hover. On its own page it is solid gold.
+  Its CSS classes are `zhf-ai-*`, kept in a renamed copy of the stylesheet. `/fundamentals/` (its
+  first name) redirects there.
+
+The script always rebuilds the header chunk and the stylesheet from the original build files
+(`layout-50a1d556c40c8dc0.js`, `81d3adbfa2fb6f6d.css`, never deleted). It then points every page
+that loads them at the new names, so it is safe to run again.
 
 ```bash
 python3 deploy_nav_tabs.py --dry-run
@@ -35,14 +44,15 @@ python3 deploy_nav_tabs.py
 ```
 
 The first command writes the patched files to `out/` and uploads nothing. The second backs each
-file up to `veerock-site/backups/<UTC>-…`, uploads, and invalidates `/*`. The script can be run
-again safely: a page that another deploy reverted is patched again. The old layout chunk stays in
-S3. Credentials are read from `AWS_Key` / `AWS_Pass`.
+file up to `veerock-site/backups/<UTC>-…`, uploads, and invalidates `/*`. Credentials are read from
+`AWS_Key` / `AWS_Pass`.
 
-**Published 2026-12-08 21:50 UTC.** 476 pages were patched and `fundamentals/index.html` was
-created. The new chunk is `layout-d52fff8b2e149a42.js`, replacing `layout-50a1d556c40c8dc0.js`.
-Backups are under `veerock-site/backups/20261208T215024Z-`. To undo, copy those backups back and
-invalidate `/*`.
+### Publish log
+- 2026-12-08 21:50 UTC: first version, with tabs "Systematic Strategies" and "Fundamentals by AI
+  Strategies" (`/fundamentals/`). 476 pages, chunk `layout-d52fff8b2e149a42.js`. Backups are under
+  `veerock-site/backups/20261208T215024Z-`. To undo, copy those backups back and invalidate `/*`.
+- "Discretionary AI Strategies" with the fancy button is ready (tested with a dry run) but not
+  published yet.
 
 Not changed: the "Strategies" breadcrumbs on the strategy report pages, which still link to
 `/strategies/`, and the footer "Our Offer → Strategies" link (`href="#"`).
