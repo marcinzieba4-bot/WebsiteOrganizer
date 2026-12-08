@@ -39,5 +39,10 @@ file up to `veerock-site/backups/<UTC>-…`, uploads, and invalidates `/*`. The 
 again safely: a page that another deploy reverted is patched again. The old layout chunk stays in
 S3. Credentials are read from `AWS_Key` / `AWS_Pass`.
 
+**Published 2026-12-08 21:50 UTC.** 476 pages were patched and `fundamentals/index.html` was
+created. The new chunk is `layout-d52fff8b2e149a42.js`, replacing `layout-50a1d556c40c8dc0.js`.
+Backups are under `veerock-site/backups/20261208T215024Z-`. To undo, copy those backups back and
+invalidate `/*`.
+
 Not changed: the "Strategies" breadcrumbs on the strategy report pages, which still link to
 `/strategies/`, and the footer "Our Offer → Strategies" link (`href="#"`).
