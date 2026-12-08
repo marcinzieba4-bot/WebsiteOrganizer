@@ -51,8 +51,9 @@ file up to `veerock-site/backups/<UTC>-…`, uploads, and invalidates `/*`. Cred
 - 2026-12-08 21:50 UTC: first version, with tabs "Systematic Strategies" and "Fundamentals by AI
   Strategies" (`/fundamentals/`). 476 pages, chunk `layout-d52fff8b2e149a42.js`. Backups are under
   `veerock-site/backups/20261208T215024Z-`. To undo, copy those backups back and invalidate `/*`.
-- "Discretionary AI Strategies" with the fancy button is ready (tested with a dry run) but not
-  published yet.
+- 2026-12-08 21:59 UTC: "Discretionary AI Strategies" with the fancy button (`/discretionary-ai/`;
+  `/fundamentals/` now redirects there). 476 pages, chunk `layout-3a31b93190b72b59.js`, stylesheet
+  `9581c49e3fda8401.css`. Backups are under `veerock-site/backups/20261208T215903Z-`.
 
 Not changed: the "Strategies" breadcrumbs on the strategy report pages, which still link to
 `/strategies/`, and the footer "Our Offer → Strategies" link (`href="#"`).
